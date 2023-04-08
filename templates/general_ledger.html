@@ -1,0 +1,57 @@
+{% extends "tables.html" %}
+
+{% block filter %}
+    <div class="row">
+        <div class="col" id="search-form">
+            <div class="form-group">
+                <label for="area">Area Code</label>
+                <input type="text" class="form-control" id="area" name="area">
+            </div>
+            <div class="form-group">
+                <label for="activity">Activity Code</label>                   
+                <input type="text" class="form-control" id="activity" name="activity">
+            </div>
+            <div class="form-group">
+                <label for="account">Account Code</label>
+                <input type="text" class="form-control" id="account" name="account">
+            </div>
+            <div class="form-group">
+                <label for="sub_account">Sub-Account Code</label>
+                <input type="text" class="form-control" id="sub_account" name="sub_account">
+            </div>
+            <div class="form-group">
+                <label for="entity">Entity Code</label>
+                <input type="text" class="form-control" id="entity" name="entity">
+            </div>
+            <div class="form-group">
+                <label for="creation_date">Creation Date</label>
+                <div class="input-daterange input-group" id="creation_date">
+                    <input type="date" class="form-control" name="creation_date_start">
+                    <div class="input-group-append">
+                      <span class="input-group-text">to</span>
+                    </div>
+                    <input type="date" class="form-control" name="creation_date_end">
+                </div>
+            </div>
+        </div>
+        <div class="col-1">
+            <div class="vr"></div>
+        </div>
+        <div class="col">
+            <div class="form-group">
+                <input class="" type="checkbox" value="" id="check-toggle" checked>
+                <label for="columns">Columns</label>
+                <div id="column-container">
+                    {% for column in columns %}
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" value="{{ column }}" name="{{ column }}" checked>
+                            <label class="form-check-label" for="{{ column }}">
+                            {{ column }}
+                            </label>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock filter %}
