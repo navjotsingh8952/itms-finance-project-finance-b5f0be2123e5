@@ -1,11 +1,11 @@
 from datetime import datetime
 from flask import Request
 from sqlalchemy import Table, desc, nullslast
-from app import db
+# from app import db
 import sqlalchemy.orm
 
 
-session: sqlalchemy.orm.Session = db.session
+session: sqlalchemy.orm.Session = ""#db.session
 
 
 def get_table_data(
